@@ -20,7 +20,7 @@ public class EquipmentSearchTree {
         }
         String key = normalizeKey(eq.getAssetTag());
         if (key.isEmpty() || index.containsKey(key)) {
-            return false; // elak duplicate asset tag
+            return false; 
         }
         index.put(key, eq);
         return true;
