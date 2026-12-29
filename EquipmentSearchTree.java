@@ -2,7 +2,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
-package equipmentsearchtree;
 
 /*
  * Course : SKJ2023 - Data Structures
@@ -16,9 +15,9 @@ import java.util.TreeMap;
 
 public class EquipmentSearchTree {
 
-    private final TreeMap<String, equipment> index = new TreeMap<>();
+    private final TreeMap<String, Equipment> index = new TreeMap<>();
 
-    public boolean insert(equipment eq) {
+    public boolean insert(Equipment eq) {
         if (eq == null || eq.getAssetTag() == null) {
             return false;
         }
@@ -30,7 +29,7 @@ public class EquipmentSearchTree {
         return true;
     }
 
-    public equipment searchByAssetTag(String assetTag) {
+    public Equipment searchByAssetTag(String assetTag) {
         if (assetTag == null) {
             return null;
         }
@@ -63,4 +62,3 @@ public class EquipmentSearchTree {
         return tag.trim().toUpperCase();
     }
 }
-
