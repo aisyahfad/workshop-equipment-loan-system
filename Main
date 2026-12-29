@@ -1,0 +1,235 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.io.IOException;
+
+public class Main {
+
+    static Scanner input = new Scanner(System.in);
+    static ArrayList<equipment> equipmentList = new ArrayList<>();
+
+    public static void main(String[] args) {
+
+        loadEquipment();
+
+        int choice;
+
+        do {
+            System.out.println("\n===== WORKSHOP EQUIPMENT MANAGEMENT =====");
+            System.out.println("1. Add Equipment");
+            System.out.println("2. Display All Equipment");
+            System.out.println("3. Search Equipment");
+            System.out.println("4. Delete Equipment");
+            System.out.println("5. Save Equipment");
+            System.out.println("6. Exit");
+            System.out.print("Enter your choice: ");
+
+            while (!input.hasNextInt()) {
+                System.out.println("Please enter a number.");
+                input.next();
+                System.out.print("Enter your choice: ");
+            }
+
+            choice = input.nextInt();
+            input.nextLine();
+
+            switch (choice) {
+                case 1:
+                    addEquipment();
+                    break;
+
+                case 2:
+                    displayEquipment();
+                    break;
+
+                case 3:
+                    searchEquipment();
+                    break;
+
+                case 4:
+                    deleteEquipment();
+                    break;
+
+                case 5:
+                    saveEquipment();
+                    break;
+
+                case 6:
+                    saveEquipment();
+                    System.out.println("Thank you for using the system!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice. Try again.");
+            }
+
+        } while (choice != 6);
+    }
+
+    // Add Equipment
+    public static void addEquipment() {
+
+        System.out.println("\n===== ADD EQUIPMENT =====");
+
+        System.out.print("Enter Asset Tag: ");
+        String assetTag = input.nextLine();
+
+        if (findequipment(assetTag) != null) {
+            System.out.println("Asset Tag already exists!");
+            return;
+        }
+
+        System.out.print("Enter Equipment Name: ");
+        String name = input.nextLine();
+
+        System.out.print("Enter Category: ");
+        String category = input.nextLine();
+
+        System.out.print("Enter Type: ");
+        String type = input.nextLine();
+
+        System.out.print("Enter Status: ");
+        String status = input.nextLine();
+
+        equipment newEquipment = new equipment(
+            assetTag, name, category, type, status
+        );
+
+        equipmentList.add(newEquipment);
+
+        saveEquipment();
+
+        System.out.println("Equipment added successfully!");
+    }
+
+    // Display All Equipment
+   public static void displayEquipment() {
+
+    System.out.println("\n===== EQUIPMENT LIST =====");
+
+    if (equipmentList.isEmpty()) {
+        System.out.println("No equipment available.");
+        return;
+    }
+
+    for (int i = 0; i < equipmentList.size(); i++) {
+        System.out.println("-------------------------");
+        System.out.println(equipmentList.get(i));
+    }
+}
+
+    // Search Equipment
+    public static void searchEquipment() {
+
+        System.out.println("\n===== SEARCH EQUIPMENT =====");
+
+        System.out.print("Enter Asset Tag: ");
+        String assetTag = input.nextLine();
+
+        equipment equipment = findequipment(assetTag);
+
+        if (equipment != null) {
+            System.out.println("\nEquipment Found:");
+            System.out.println(equipment);
+        } else {
+            System.out.println("Equipment not found.");
+        }
+    }
+
+    // Find Equipment
+    public static equipment findequipment(String assetTag) {
+
+        for (equipment equipment : equipmentList) {
+            if (equipment.getAssetTag().equalsIgnoreCase(assetTag)) {
+                return equipment;
+            }
+        }
+
+        return null;
+    }
+
+    // Delete Equipment
+    public static void deleteEquipment() {
+
+        System.out.println("\n===== DELETE EQUIPMENT =====");
+
+        System.out.print("Enter Asset Tag: ");
+        String assetTag = input.nextLine();
+
+        equipment equipment = findequipment(assetTag);
+
+        if (equipment != null) {
+            equipmentList.remove(equipment);
+            saveEquipment();
+
+            System.out.println("Equipment deleted successfully!");
+        } else {
+            System.out.println("Equipment not found.");
+        }
+    }
+
+    // Save Equipment to File
+    public static void saveEquipment() {
+
+        try {
+            PrintWriter writer = new PrintWriter(
+                new FileWriter("equipment.txt")
+            );
+
+            for (equipment equipment : equipmentList) {
+                writer.println(equipment.toFileFormat());
+            }
+
+            writer.close();
+
+            System.out.println("Data saved successfully.");
+
+        } catch (IOException e) {
+            System.out.println("Error saving equipment data.");
+        }
+    }
+
+    // Load Equipment from File
+    public static void loadEquipment() {
+
+        File file = new File("equipment.txt");
+
+        if (!file.exists()) {
+            System.out.println("No existing equipment file found.");
+            return;
+        }
+
+        try {
+            Scanner fileReader = new Scanner(file);
+
+            while (fileReader.hasNextLine()) {
+
+                String line = fileReader.nextLine();
+                String[] data = line.split(",", -1);
+
+                if (data.length == 5) {
+
+                    equipment equipment = new equipment(
+                        data[0],
+                        data[1],
+                        data[2],
+                        data[3],
+                        data[4]
+                    );
+
+                    equipmentList.add(equipment);
+                }
+            }
+
+            fileReader.close();
+
+            System.out.println("Equipment data loaded successfully.");
+
+        } catch (IOException e) {
+            System.out.println("Error loading equipment data.");
+        }
+    }
+}
+
