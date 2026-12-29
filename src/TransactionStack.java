@@ -1,3 +1,5 @@
+// author: aisyah fadhlan
+
 import java.util.Stack;
 
 public class TransactionStack {
