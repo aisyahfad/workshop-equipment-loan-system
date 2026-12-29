@@ -4,29 +4,33 @@
  */
 package equipmentsearchtree;
 
-/**
- *
- * @author razla
+/*
+ * Course : SKJ2023 - Data Structures
+ * Project: T20 - Workshop Equipment Loan System
+ * File   : EquipmentSearchTree.java
+ * Author : NUR IZZATI (1250813)
+ * Notes  : TreeMap (Red-Black Tree) keyed by assetTag.
+ *          insert/search/remove/contains: O(log n); size: O(1).
  */
 import java.util.TreeMap;
 
 public class EquipmentSearchTree {
 
-    private final TreeMap<String, Equipment> index = new TreeMap<>();
+    private final TreeMap<String, equipment> index = new TreeMap<>();
 
-    public boolean insert(Equipment eq) {
+    public boolean insert(equipment eq) {
         if (eq == null || eq.getAssetTag() == null) {
             return false;
         }
         String key = normalizeKey(eq.getAssetTag());
         if (key.isEmpty() || index.containsKey(key)) {
-            return false; 
+            return false;
         }
         index.put(key, eq);
         return true;
     }
 
-    public Equipment searchByAssetTag(String assetTag) {
+    public equipment searchByAssetTag(String assetTag) {
         if (assetTag == null) {
             return null;
         }
@@ -41,8 +45,7 @@ public class EquipmentSearchTree {
         if (assetTag == null) {
             return false;
         }
-        String key = normalizeKey(assetTag);
-        return index.remove(key) != null;
+        return index.remove(normalizeKey(assetTag)) != null;
     }
 
     public boolean contains(String assetTag) {
@@ -60,3 +63,4 @@ public class EquipmentSearchTree {
         return tag.trim().toUpperCase();
     }
 }
+
