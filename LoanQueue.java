@@ -2,7 +2,7 @@
  * Project    : T20 - Workshop Equipment Loan System
  * File       : LoanQueue.java
  * Author     : Hasya Qistina (1250300)
- * Structure  : Queue (Built-in: ArrayDeque)
+ * Structure  : Built-in java.util.ArrayDeque (used as Queue)
  */
 
 import java.util.ArrayDeque;
