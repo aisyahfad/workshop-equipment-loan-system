@@ -3,18 +3,21 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.Scanner;
 
-public class WorkshopSystem {
+public class Main {
 
+    //Declare constants - Time Complexity: 0(1)
     private static final String FILE_NAME = "equipment.txt";
     private static final String AVAILABLE = "Available";
-    private static final String BORROWED = "Borrowed";
+    private static final String BORROWED = "On Loan";
 
+    //initialize data structures - Time Complexity: 0(1)
     private static final Scanner input = new Scanner(System.in);
     private static final Tree tree = new Tree(); // category/type hierarchy
     private static final EquipmentSearchTree index = new EquipmentSearchTree(); // fast lookup by tag
     private static final LoanQueue queue = new LoanQueue();
     private static final TransactionStack history = new TransactionStack();
 
+    //Main menu - Time Complexity:0(1) per menu iteration, excluding called methods
     public static void main(String[] args) {
         loadEquipment();
         String choice;
@@ -32,13 +35,27 @@ public class WorkshopSystem {
             choice = ask("Enter your choice: ");
 
             switch (choice) {
-                case "1": tree.traversePreOrder(); break;
-                case "2": addEquipment(); break;
-                case "3": searchEquipment(); break;
-                case "4": borrowEquipment(); break;
-                case "5": returnEquipment(); break;
-                case "6": viewQueue(); break;
-                case "7": undoTransaction(); break;
+                case "1":
+                    tree.traversePreOrder(); 
+                    break;
+                case "2":
+                    addEquipment(); 
+                    break;
+                case "3":
+                    searchEquipment(); 
+                    break;
+                case "4":
+                    borrowEquipment(); 
+                    break;
+                case "5":
+                    returnEquipment(); 
+                    break;
+                case "6":
+                    viewQueue(); 
+                    break;
+                case "7":
+                    undoTransaction(); 
+                    break;
                 case "8":
                     saveEquipment();
                     System.out.println("Thank you for using the system!");
@@ -48,12 +65,13 @@ public class WorkshopSystem {
         } while (!choice.equals("8"));
     }
 
+    //Get user
     private static String ask(String prompt) {
         System.out.print(prompt);
         return input.nextLine().trim();
     }
 
-    // Commas would break the file, | would break the transaction record
+    //Validate input fields 
     private static String askField(String prompt) {
         while (true) {
             String value = ask(prompt);
@@ -62,13 +80,14 @@ public class WorkshopSystem {
         }
     }
 
-    // Asks for an asset tag and returns the matching item, or null
+    // Search Equipment by asset Tag
     private static Equipment askEquipment() {
         Equipment eq = index.searchByAssetTag(ask("Enter Asset Tag: "));
         if (eq == null) System.out.println("Equipment not found.");
         return eq;
     }
 
+    // Add new equipment
     private static void addEquipment() {
         String tag = askField("Enter Asset Tag: ");
         if (index.contains(tag)) {
@@ -84,21 +103,36 @@ public class WorkshopSystem {
         saveEquipment();
     }
 
-    // Both trees hold the same object, so a status change shows in both
+    // Validate phone number
+    private static String askPhone() {
+        while (true) {
+            String phone = ask("Enter Phone Number: ");
+            if (phone.matches("\\d{10,11}")) return phone;
+            System.out.println("Invalid phone number. Enter 10 or 11 digits without - or spaces.");
+        }
+    }
+
+    
+
+    // Insert equipment into both trees
     private static void addToTrees(Equipment eq) {
         if (index.insert(eq)) tree.insert(eq);
     }
 
+    // Search and display equipment
     private static void searchEquipment() {
         Equipment eq = askEquipment();
         if (eq != null) System.out.println(eq);
     }
 
+    // Borrow equipment or join waiting queue
     private static void borrowEquipment() {
         Equipment eq = askEquipment();
         if (eq == null) return;
 
-        String borrower = askField("Enter Borrower Name: ");
+        String name = askField("Enter Borrower Name: ");
+        String phone = askPhone();
+        String borrower = name + " (" + phone + ")";
         String tag = eq.getAssetTag(); // stored spelling, so queue keys always match
 
         if (eq.getStatus().equalsIgnoreCase(AVAILABLE)) {
@@ -113,6 +147,7 @@ public class WorkshopSystem {
         }
     }
 
+    // Return equipment and process waiting request
     private static void returnEquipment() {
         Equipment eq = askEquipment();
         if (eq == null) return;
@@ -129,6 +164,7 @@ public class WorkshopSystem {
             tree.updateStatus(tag, AVAILABLE);
             System.out.println("Equipment returned.");
         } else {
+
             // Status stays Borrowed because it goes straight to the next person
             next = queue.processNextEligibleRequest(tag, true);
             System.out.println("Equipment returned and lent to " + next + ".");
@@ -138,11 +174,13 @@ public class WorkshopSystem {
         saveEquipment();
     }
 
+    // Display waiting queue
     private static void viewQueue() {
         Equipment eq = askEquipment();
         if (eq != null) queue.displayQueue(eq.getAssetTag());
     }
 
+    //Undo latest transaction using Stack
     private static void undoTransaction() {
         String record = history.pop();
         if (record == null) return;
@@ -171,6 +209,7 @@ public class WorkshopSystem {
         System.out.println("Undone: " + part[0] + " " + tag + " " + part[2]);
     }
 
+    // Save equipment records to file
     private static void saveEquipment() {
         try (PrintWriter writer = new PrintWriter(FILE_NAME)) {
             for (String tag : tree.getTraversalOrderTags()) {
@@ -181,6 +220,7 @@ public class WorkshopSystem {
         }
     }
 
+    //Load equipment records from file
     private static void loadEquipment() {
         File file = new File(FILE_NAME);
         if (!file.exists()) {
