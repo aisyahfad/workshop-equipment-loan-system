@@ -1,0 +1,30 @@
+EL001,Digital Multimeter,Electrical,Measuring Tools,Available
+EL003,Clamp Meter,Electrical,Measuring Tools,Available
+EL002,Oscilloscope,Electrical,Testing Equipment,Available
+EL004,Insulation Tester,Electrical,Testing Equipment,On Loan
+EL005,Voltage Tester,Electrical,Testing Tools,Available
+EL008,Circuit Tester,Electrical,Testing Tools,On Loan
+EL006,Soldering Iron,Electrical,Hand Tools,Available
+EL009,Wire Stripper,Electrical,Hand Tools,Available
+EL010,Crimping Tool,Electrical,Hand Tools,Available
+EL007,Bench Power Supply,Electrical,Power Equipment,Available
+ME001,Drilling Machine,Mechanical,Power Tools,Available
+ME002,Angle Grinder,Mechanical,Power Tools,On Loan
+ME003,Bench Grinder,Mechanical,Power Tools,Available
+ME009,Impact Wrench,Mechanical,Power Tools,Available
+ME004,Hydraulic Jack,Mechanical,Lifting Equipment,Available
+ME005,Torque Wrench,Mechanical,Hand Tools,Available
+ME006,Pipe Wrench,Mechanical,Hand Tools,Available
+ME007,Air Compressor,Mechanical,Workshop Equipment,On Loan
+ME008,Hydraulic Press,Mechanical,Workshop Equipment,Available
+ME010,Digital Caliper,Mechanical,Measuring Tools,Available
+SA001,Safety Helmet,Safety,Protective Equipment,Borrowed
+SA002,Safety Goggles,Safety,Protective Equipment,Available
+SA003,Face Shield,Safety,Protective Equipment,On Loan
+SA006,Safety Gloves,Safety,Protective Equipment,Available
+SA007,Ear Protection,Safety,Protective Equipment,On Loan
+SA008,Respirator Mask,Safety,Protective Equipment,Available
+SA009,Safety Harness,Safety,Protective Equipment,Available
+SA004,Fire Extinguisher,Safety,Emergency Equipment,Available
+SA005,First Aid Kit,Safety,Emergency Equipment,Available
+SA010,Emergency Shower,Safety,Emergency Equipment,Available
