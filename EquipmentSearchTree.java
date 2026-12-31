@@ -1,16 +1,12 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
-
-/*
  * Course : SKJ2023 - Data Structures
  * Project: T20 - Workshop Equipment Loan System
  * File   : EquipmentSearchTree.java
  * Author : NUR IZZATI (1250813)
- * Notes  : TreeMap (Red-Black Tree) keyed by assetTag.
- *          insert/search/remove/contains: O(log n); size: O(1).
+ * Structure  : TreeMap (Red-Black Tree) keyed by assetTag.
+ *              insert/search/remove/contains: O(log n); size: O(1).
  */
+
 import java.util.TreeMap;
 
 public class EquipmentSearchTree {
