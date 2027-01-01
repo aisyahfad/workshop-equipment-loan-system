@@ -32,13 +32,14 @@ Option  | Action
 ## Classes
 
 **1. Main (Main.java)**
+
 Runs the menu and connects all the data structures.
-    - Loads equipment.txt at startup.
-    - Saves after adding, borrowing, returning undoing, and on exit.
-    - Text fields cannot be empty or contain , or |.
-    - Phone numbers must be 10 or 11 digits.
-    - Borrowing an item that is on loan adds the borrower to its queue.
-    - Returning an item with a queue lends it to the next person
+- Loads equipment.txt at startup.
+- Saves after adding, borrowing, returning undoing, and on exit.
+- Text fields cannot be empty or contain , or |.
+- Phone numbers must be 10 or 11 digits.
+- Borrowing an item that is on loan adds the borrower to its queue.
+- Returning an item with a queue lends it to the next person
 
 **2. Equipment (equipment.java)**
 Author: Fatin Nuralya (1250273)
