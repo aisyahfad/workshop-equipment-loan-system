@@ -45,7 +45,7 @@ Author: Fatin Nuralya (1250273)
 Represents one piece of equipment: asset tag, name, category, type, and status (Available or On Loan)
 
 Method          | Purpose
-
+| :--- | :--- |
 Getters         | Return the equipment details
 setStatus()     | Updates the status
 toFileFormat()  | Returns a comma-separated line for the file
