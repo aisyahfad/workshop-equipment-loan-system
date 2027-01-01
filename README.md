@@ -7,7 +7,7 @@ A console program in Java for managing workshop equipment. Users can add, search
 
 ## How to run
 
-Open a terminal in teh project folder
+Open a terminal in the project folder
 
 ```
 javac Equipment.java Main.java
@@ -111,7 +111,7 @@ Undo handles ADD, BORROW, QUEUE and RETURN.
 
 ## File Format
 
-Each line of aequipment.txt has five comma-separated fields:
+Each line of a equipment.txt has five comma-separated fields:
     assetTag,name,category,type,status
 
 Example:
