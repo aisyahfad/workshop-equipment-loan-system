@@ -1,7 +1,7 @@
 # Workshop Equipment Loan System
 
 **Course:** SKJ2023 - Data Structures
-**Project:** T20
+**Project:** T20 Workshop Equipment Loan System
 
 A console program in Java for managing workshop equipment. Users can add, search, borrow, and return equipment, join a waiting queue and undo transactions.
 
@@ -26,11 +26,12 @@ Option  | Action
 5       | Return equipment
 6       | View the waiting queue for an item
 7       | Undo the last transaction
-8       | Save and exit  
+8       | View Transaction History
+9       | Save and exit  
 
 ## Classes
 
-1. Main (Main.java)
+**1. Main (Main.java)**
 Runs the menu and connects all the data structures.
     | Loads equipment.txt at startup.
     | Saves after adding, borrowing, returning undoing, and on exit.
@@ -39,7 +40,7 @@ Runs the menu and connects all the data structures.
     | Borrowing an item that is on loan adds the borrower to its queue.
     | Returning an item with a queue lends it to the next person
 
-2. Equipment (equipment.java)
+**2. Equipment (equipment.java)**
 Author: Fatin Nuralya (1250273)
 
 Represents one piece of equipment: asset tag, name, category, type, and status (Available or On Loan)
@@ -51,7 +52,7 @@ setStatus()     | Updates the status
 toFileFormat()  | Returns a comma-separated line for the file
 to String()     | Returns a readable description
 
-3. Tree (Tree.java)
+**3. Tree (Tree.java)**
 Author: Nur Izyan Batrisyia (1253542)
 
 | Method                  | Purpose                                               | Time |
@@ -63,8 +64,8 @@ Author: Nur Izyan Batrisyia (1253542)
 | traversePreOrder()      | Display the hierarchy                                 | O(n) |
 | getTraversalOrderTags() | Lists tags in saving order                            | O(n) |
 
-4. Search (EquipmentSearchtree.java)
-**Author:** Nur Izzati (1250813)
+**4. Search (EquipmentSearchtree.java)**
+Author: Nur Izzati (1250813)
 
 Uses a TreeMap (red-Black Tree) keyed by asset tag for fast lookup. Tags are not case-sensitive.
 
@@ -120,12 +121,13 @@ Example:
 Lines without exactly five fields are skipped, and are lost at the next save.
 ## Limitations
 
-| Waiting queues and transaction history are kept in memory only, so they are lost when the program closesx.
-| Borrower details are not saved in equipment.txt.
+- Waiting queues and transaction history are kept in memory only, so they are lost when the program closesx.
+- Borrower details are not saved in equipment.txt.
 
 ## Team Members
 
 | Name                  | Matric No.    | Part 
+| :--- | :--- | :--- |
 | Fatin Nuralya         | 1250273       | Equipment
 | Nur Izyan Batrisyia   | 1253542       | Tree 
 | Nur Izzati            | 1250813       | Search tree 
