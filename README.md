@@ -34,7 +34,7 @@ Option  | Action
 Runs the menu and connects all the data structures.
     | Loads equipment.txt at startup.
     | Saves after adding, borrowing, returning undoing, and on exit.
-    | Text feilds cannot be empty or contain , or |.
+    | Text fields cannot be empty or contain , or |.
     | Phone numbers must be 10 or 11 digits.
     | Borrowing an item that is on loan adds the borrower to its queue.
     | Returning an item with a queue lends it to the next person
@@ -42,7 +42,7 @@ Runs the menu and connects all the data structures.
 2. Equipment (equipment.java)
 Author: Fatin Nuralya (1250273)
 
-Represents one peice of equipment: asset tag, name, category, type, and status (Available or On Loan)
+Represents one piece of equipment: asset tag, name, category, type, and status (Available or On Loan)
 
 Method          | Purpose
 
@@ -55,12 +55,12 @@ to String()     | Returns a readable description
 Author: Nur Izyan Batrisyia (1253542)
 
 | Method                  | Purpose                                               | Time |
-
+| :--- | :--- | :--- |
 | insert()                | Adds an item, creating its category or type if needed | O(n) |
 | searchByAssetTag()      | Finds an item                                         | O(n) |
-| delete ByAssetTAg()     | removes an item and any empty category or type        | O(n) |
+| deleteByAssetTAg()     | removes an item and any empty category or type        | O(n) |
 | updateStatus()          | Changes an item's status                              | O(n) |
-| traversePreOrder()      | Display the heirarchy                                 | O(n) |
+| traversePreOrder()      | Display the hierarchy                                 | O(n) |
 | getTraversalOrderTags() | Lists tags in saving order                            | O(n) |
 
 4. Search (EquipmentSearchtree.java)
@@ -117,7 +117,7 @@ Each line of a equipment.txt has five comma-separated fields:
 Example:
     EQ001,Cordless Drill,Power tools,Dril,Available
 
-Lines without exactly five feilds are skipped, and are lost at the next save.
+Lines without exactly five fields are skipped, and are lost at the next save.
 ## Limitations
 
 | Waiting queues and transaction history are kept in memory only, so they are lost when the program closesx.
