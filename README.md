@@ -28,7 +28,7 @@ Option  | Action
 7       | Undo the last transaction
 8       | Save and exit  
 
-## Clases
+## Classes
 
 1. Main (Main.java)
 Runs the menu and connects all the data structures.
@@ -54,14 +54,14 @@ to String()     | Returns a readable description
 3. Tree (Tree.java)
 Author: Nur Izyan Batrisyia (1253542)
 
-Method                  | Purpose                                               | Time 
+| Method                  | Purpose                                               | Time |
 
-insert()                | Adds an item, creating its category or type if needed | O(n)
-searchByAssetTag()      | Finds an item                                         | O(n)
-delete ByAssetTAg()     | removes an item and any empty category or type        | O(n)
-updateStatus()          | Changes an item's status                              | O(n)
-traversePreOrder()      | Display the heirarchy                                 | O(n)
-getTraversalOrderTags() | Lists tags in saving order                            | O(n)
+| insert()                | Adds an item, creating its category or type if needed | O(n) |
+| searchByAssetTag()      | Finds an item                                         | O(n) |
+| delete ByAssetTAg()     | removes an item and any empty category or type        | O(n) |
+| updateStatus()          | Changes an item's status                              | O(n) |
+| traversePreOrder()      | Display the heirarchy                                 | O(n) |
+| getTraversalOrderTags() | Lists tags in saving order                            | O(n) |
 
 4. Search (EquipmentSearchtree.java)
 Author: Nur Izzati (1250813)
