@@ -33,12 +33,12 @@ Option  | Action
 
 **1. Main (Main.java)**
 Runs the menu and connects all the data structures.
-    | Loads equipment.txt at startup.
-    | Saves after adding, borrowing, returning undoing, and on exit.
-    | Text fields cannot be empty or contain , or |.
-    | Phone numbers must be 10 or 11 digits.
-    | Borrowing an item that is on loan adds the borrower to its queue.
-    | Returning an item with a queue lends it to the next person
+    - Loads equipment.txt at startup.
+    - Saves after adding, borrowing, returning undoing, and on exit.
+    - Text fields cannot be empty or contain , or |.
+    - Phone numbers must be 10 or 11 digits.
+    - Borrowing an item that is on loan adds the borrower to its queue.
+    - Returning an item with a queue lends it to the next person
 
 **2. Equipment (equipment.java)**
 Author: Fatin Nuralya (1250273)
@@ -77,7 +77,7 @@ remove()            | Deletes an item                           | O(log n)
 contains()          | Checks whether a tag exists               | O(log n)
 size()              | Returns the number of items               | O(1)
 
-5. Queue (LoanQueue.java)
+**5. Queue (LoanQueue.java)**
 Author: Hasya Qistina (1250300)
 
 Keeps a first-in, first-out waiting list for each item, using a HAshMAp of ArrayDequeue.
@@ -95,7 +95,7 @@ removeLast(), addFirst()        | Support undo
 Appart of displayQueue(), these operations takeO(1) average time.
 
 
-6. Stack (TransactionStack.java)
+**6. Stack (TransactionStack.java)**
 Author: Aisyah Mohd Fadhlan (1250125)
 
 Records transaction in a Stack (last-in, first-out) so the latest one can be undone.
