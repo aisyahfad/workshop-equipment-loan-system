@@ -18,7 +18,7 @@ java Main
 ## Menu
 
 Option  | Action 
-
+| :--- | :--- |
 1       | Display equipment by ategory and type
 2       | Add equipment
 3       | Search equipment by asset tag
@@ -64,12 +64,12 @@ Author: Nur Izyan Batrisyia (1253542)
 | getTraversalOrderTags() | Lists tags in saving order                            | O(n) |
 
 4. Search (EquipmentSearchtree.java)
-Author: Nur Izzati (1250813)
+**Author:** Nur Izzati (1250813)
 
 Uses a TreeMap (red-Black Tree) keyed by asset tag for fast lookup. Tags are not case-sensitive.
 
 Method              | Purpose                                   | Time
-
+| :--- | :--- | :--- |
 insert()            | Adds an item, rejecting duplicate tags    | O(log n)
 searchByAssetTag()  | Finds an item                             | O(log n)
 remove()            | Deletes an item                           | O(log n)
@@ -82,7 +82,7 @@ Author: Hasya Qistina (1250300)
 Keeps a first-in, first-out waiting list for each item, using a HAshMAp of ArrayDequeue.
 
 Method                          | Purpose
-
+| :--- | :--- |
 enqueue()                       | Adds a request to the back
 dequeue()                       | Removes the first request
 peek()                          | Views the first request
@@ -100,7 +100,7 @@ Author: Aisyah Mohd Fadhlan (1250125)
 Records transaction in a Stack (last-in, first-out) so the latest one can be undone.
 
 Method              | Purpose                               | Time
-
+| :--- | :--- | :--- |
 push()	            | Records a transaction	                | O(1) amortized
 pop()	            | Removes the latest transaction	    | O(1)
 peek()	            | Views the latest transaction	        | O(1)
