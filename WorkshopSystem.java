@@ -14,7 +14,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.Scanner;
 
-public class Main {
+public class WorkshopSystem {
 
     // Declare constants - Time Complexity: 0(1)
     private static final String FILE_NAME = "equipment.txt";
