@@ -206,7 +206,7 @@ public class Main {
             System.out.println("Equipment returned and lent to " + next + ".");
         }
 
-        history.push("RETURN|" + tag + "|" + next);
+        history.push("RETURN|" + tag + " is available");
         saveEquipment();
     }
 
